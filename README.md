@@ -9,24 +9,24 @@ Entry for the make.fun bounty [The Excuse You Blurt Out After Wiping Production]
 ## The line
 
 ```text
-Okay, I deleted prod, but nobody panic, PagerDuty hasn't even fired yet so— that's my phone. That's PagerDuty. Okay, panic.
+I typed BEGIN first, ran the DROP, then typed COMMIT because my fingers just do that now. Prod is gone. My fingers are fine.
 ```
 
-123 characters (125 bytes), exactly one line with no newline characters and no trailing newline in the written file — inside the 1–140 character gate. Running `main.py` twice produces byte-identical output.
+124 characters (124 bytes), exactly one line with no newline characters and no trailing newline in the written file — inside the 1–140 character gate. Running `main.py` twice produces byte-identical output.
 
 ## Why it wins, criterion by criterion
 
-1. **A one-line excuse after deleting the production database.** "Okay, I deleted prod, but nobody panic" is the excuse in its native habitat: an admission followed instantly by damage control, spoken to the room in the first second.
-2. **Comic surprise.** The reassurance does not fail in the usual way (a backup that turns out to be missing). It is interrupted mid-word by the consequence itself arriving: the phone. The reader expects an explanation and gets an event, then the speaker reverses his own instruction — "Okay, panic." — which is the turn the field's backup and replica lines cannot make, because their facts are already dead when spoken.
-3. **Blurted in a real voice.** The line is interrupted speech, not a written gag: a clause cut off at "so—", two flat identifications ("that's my phone. That's PagerDuty."), and a two-word reversal. It sounds like a person talking while his phone buzzes, because structurally it is.
-4. **Specific developer texture.** PagerDuty firing is the trade's own alarm clock — the exact signal every on-call developer recognises — paired with "prod" in the opening admission. In a field of 1,826 entries where backup (175 titles), replica (170), and staging (117) dominate, the pager angle is unoccupied.
-5. **Complete inside the line.** Admission, reassurance, interruption, identification, and reversal all land before the line ends, and the final "Okay, panic." closes the joke by cancelling the opening "nobody panic" — no explanation needed, nothing left hanging.
+1. **A one-line excuse after deleting the production database.** The speaker confesses the whole sequence — BEGIN, DROP, COMMIT — and states the result plainly: "Prod is gone." The excuse is the deflection inside it: his fingers did the fatal part.
+2. **Comic surprise.** The turn is self-betrayal, not consequence. He did the safe thing first, and his own muscle memory overruled him; then the closing concern lands on the wrong object entirely — "My fingers are fine." Neither turn can be pre-completed from the setup, and neither restates the obvious sequel (an alarm, a missing backup) that the field repeats hundreds of times.
+3. **Blurted in a real voice.** A rushed comma-chain confession ("I typed BEGIN first, ran the DROP, then typed COMMIT because my fingers just do that now") is exactly how a developer talks in the first second: sequence first, blame-shifting second, no written-gag staging.
+4. **Specific developer texture.** BEGIN, DROP, and COMMIT are the trade's own transaction vocabulary, used in the order every developer recognises — the safety step, the destructive step, and the irreversible step — against a field dominated by backup (175 titles), replica (170), and staging (117) forms.
+5. **Complete inside the line.** Setup, betrayal, consequence, and button all land before the line ends, and the final "My fingers are fine." closes the joke by reassuring the room about the one thing nobody was worried about.
 
-See [STRATEGY.md](STRATEGY.md) for the field saturation scan and the candidate scoring behind this line.
+See [STRATEGY.md](STRATEGY.md) for the round-2 evidence, the lever, and the candidate scoring behind this line.
 
 ## How to run
 
-Requires Python 3 (standard library only, no network). The line is held as a constant in `main.py`, validated (UTF-8 round-trip, 1–140 characters, not only whitespace, no newline characters), written to `entry.txt` under `MAKEFUN_OUTPUT_DIR` (default `/output`) with mode 0644, and printed to stdout.
+Requires Python 3 (standard library only, no network). The line is held as a constant in `main.py`, validated (UTF-8 round-trip, 1–140 characters, single line, not only whitespace, no leading or trailing whitespace, no control characters), written to `entry.txt` under `MAKEFUN_OUTPUT_DIR` (default `/output`) with mode 0644, and printed to stdout.
 
 ```bash
 python3 main.py
