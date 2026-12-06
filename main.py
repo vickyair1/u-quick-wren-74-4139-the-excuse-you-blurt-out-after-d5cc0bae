@@ -63,6 +63,14 @@ def emit(text, folder):
             os.fsync(handle.fileno())
         os.chmod(staging, 0o644)
         os.replace(staging, target)
+        # Fsync the directory too: the rename itself is only durable
+        # once the directory entry is flushed, so a power loss right
+        # after the swap cannot resurrect a missing entry.txt.
+        dir_fd = os.open(folder, os.O_RDONLY)
+        try:
+            os.fsync(dir_fd)
+        finally:
+            os.close(dir_fd)
     except BaseException:
         try:
             staging.unlink()
